@@ -20,7 +20,6 @@ const TickMarks = ({ position }) => (
 );
 
 export default function App() {
-  // Настройки дефолтных значений кнобов из твоего шаблона
   const [freq, setFreq] = useState(110);
   const [lfoSpeed, setLfoSpeed] = useState(5);
   const [eqLow, setEqLow] = useState(0);
@@ -30,7 +29,7 @@ export default function App() {
   const [osc2Type, setOsc2Type] = useState('triangle');
   const [osc3Type, setOsc3Type] = useState('square');
   
-  // НОВЫЕ СОСТОЯНИЯ: Тумблеры питания для каждого осциллятора отдельно
+  
   const [osc1Active, setOsc1Active] = useState(true);
   const [osc2Active, setOsc2Active] = useState(true);
   const [osc3Active, setOsc3Active] = useState(true);
@@ -41,7 +40,7 @@ export default function App() {
   const audioCtx = useRef(null);
   const mainGain = useRef(null);
   
-  // Персональные узлы громкости для мьюта каждого OSC
+  
   const osc1Gain = useRef(null);
   const osc2Gain = useRef(null);
   const osc3Gain = useRef(null);
@@ -72,7 +71,7 @@ export default function App() {
     mainGain.current = ctx.createGain();
     mainGain.current.gain.setValueAtTime(0, ctx.currentTime);
 
-    // Инициализируем раздельные Gain-узлы
+    
     osc1Gain.current = ctx.createGain();
     osc2Gain.current = ctx.createGain();
     osc3Gain.current = ctx.createGain();
@@ -84,7 +83,7 @@ export default function App() {
     osc2.current = ctx.createOscillator();
     osc3.current = ctx.createOscillator();
 
-    // Маршрутизация: OSC -> Свой Gain -> Эквалайзер
+    
     osc1.current.connect(osc1Gain.current);
     osc2.current.connect(osc2Gain.current);
     osc3.current.connect(osc3Gain.current);
@@ -165,7 +164,7 @@ export default function App() {
     if (osc3.current) osc3.current.type = osc3Type;
   }, [osc1Type, osc2Type, osc3Type]);
 
-  // Эффект плавного включения/выключения громкости конкретного осциллятора
+  
   useEffect(() => {
     if (!audioCtx.current) return;
     const time = audioCtx.current.currentTime;
@@ -218,7 +217,7 @@ export default function App() {
           <h1>ANALOG POLY-3</h1>
         </div>
 
-        {/* Размеры холста увеличены для большего отображения волны */}
+        
         <div className="display-frame">
           <canvas ref={canvasRef} width="580" height="140" />
         </div>
@@ -236,7 +235,7 @@ export default function App() {
               <div key={num} className={`osc-box ${!isActive ? 'disabled' : ''}`}>
                 <div className="osc-header">
                   <span>OSC {num}</span>
-                  {/* Кнопка-тумблер питания для каждого осциллятора */}
+                  
                   <button 
                     className={`power-toggle ${isActive ? 'on' : 'off'}`}
                     onClick={() => toggleActive(!isActive)}
@@ -269,7 +268,6 @@ export default function App() {
           <directionalLight position={[1, 3, 2]} intensity={1.0} />
           <Suspense fallback={null}>
             <group>
-              {/* Твои исходные координаты позиционирования */}
               <TickMarks position={[-0.4, -0.05, 0.01]} />
               <Knob3D modelPath="/models/knob.glb" position={[-0.4, -0.05, 0.01]} min={50} max={440} value={freq} onChange={setFreq} />
               
