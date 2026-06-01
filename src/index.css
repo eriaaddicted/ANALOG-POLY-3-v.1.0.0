@@ -1,0 +1,232 @@
+body { 
+  margin: 0; 
+  background: #efeff4; 
+  overflow: hidden; 
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  user-select: none;
+}
+
+.vst-screen { 
+  width: 100vw; 
+  height: 100vh; 
+  position: relative;
+  
+}
+
+
+.rec-btn {
+  position: absolute;
+  top: 700px;
+  left: 880px;
+  z-index: 100;
+  
+  
+  width: 150px;
+  height: 40px;
+  
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  
+  
+  padding: 0; 
+  
+  background: #4c4c4e;
+  color: #96afc4;
+  border: 1px solid #011e29;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.rec-btn:hover {
+  background: #838892;
+  color: #d0d4d4;
+}
+
+.rec-btn.active {
+  background: #909194;
+  color: #fff;
+  
+  
+  width: 150px !important; 
+}
+
+
+.vst-interface {
+  position: absolute;
+  top: 4vh;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.header h1 {
+  font-size: 20px;
+  color: #1c1c1e;
+  margin: 0 0 6px 0;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.status {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: #8e8e93;
+  padding: 4px 12px;
+  border: 1px solid #d1d1d6;
+  border-radius: 15px;
+  background: #fff;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.status.active {
+  color: #92cfdf;
+  border-color: #202020;
+}
+
+.display-frame {
+  width: 320px;
+  height: 100px;
+  background: #313131;
+  border-radius: 10px;
+  border: 1px solid #141a1d;
+  overflow: hidden;
+  margin: 15px 0;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.osc-selectors {
+  display: flex;
+  gap: 20px;
+  pointer-events: auto;
+}
+ 
+.osc-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.osc-box span {
+  font-size: 10px;
+  font-weight: 700;
+  color: #636366;
+}
+
+.wave-switch {
+  display: flex;
+  background: #e3e3e7;
+  padding: 2px;
+  border-radius: 3px;
+}
+
+.wave-switch button {
+  border: none;
+  background: transparent;
+  padding: 4px 10px;
+  font-size: 9px;
+  font-weight: 700;
+  color: #48484a;
+  cursor: pointer;
+  border-radius: 4px;
+  outline: none !important; 
+
+}
+
+.wave-switch button.active {
+  background: #fff;
+  color: #5aafd1;
+}
+
+
+.canvas-container {
+  width: 100vw;
+  height: 100vh;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+
+
+.canvas-container::before {
+  content: "";
+  position: absolute;
+  
+  
+  width: 1920px;   
+  height: 1080px;  
+  top: 38%;
+  left: 50%;
+  transform: translate(-50%, -40%); 
+  background: url('/Artboard 1.png') no-repeat center center;
+  background-size: contain; 
+  z-index: -1; 
+}
+
+/* Опускаем блок и задаем ширину */
+.vst-interface {
+  position: absolute;
+  top: 10vh; /* Увеличь это значение (например до 12vh), если нужно опустить еще ниже */
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 10;
+  pointer-events: none;
+  width: 600px;
+}
+
+/* Увеличенный экран осциллографа */
+.display-frame {
+  width: 580px; 
+  height: 140px;
+  background: #111;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 15px 0;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+/* Оформление шапки блоков осцилляторов */
+.osc-header {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+/* Стили для тумблеров ON/OFF */
+.power-toggle {
+  border: none;
+  font-size: 8px;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none !important;
+}
+.power-toggle.on { background: #383c3d; color: #fff; }
+.power-toggle.off { background: #8e8e93; color: #fff; }
+
+/* Полупрозрачность для выключенного бокса */
+.osc-box.disabled { opacity: 0.4; }
